@@ -1,16 +1,33 @@
-# mini_katalog_app
+🛍️ Mini Katalog Uygulaması
 
-A new Flutter project.
+Flutter kullanılarak geliştirilmiş basit ve modern bir ürün katalog ve sepet uygulamasıdır.
+Kullanıcılar ürünleri inceleyebilir, detaylarını görüntüleyebilir ve sepete ekleyebilir.
 
-## Getting Started
+🚀 Özellikler
+📦 Ürün listeleme (GridView)
+🔍 Ürün detay sayfası
+🛒 Sepete ürün ekleme
+➕➖ Sepette adet artırma / azaltma
+💰 Toplam fiyat hesaplama
+🔔 Snackbar bildirimleri
+🎨 Modern ve sade kullanıcı arayüzü
 
-This project is a starting point for a Flutter application.
+🧰 Kullanılan Teknolojiler
+Flutter
+Dart
+Material Design
+📸 Ekran Görüntüleri
+### Ana Sayfa
+![Ana Sayfa](assets/screenshots/home.png)
 
-A few resources to get you started if this is your first Flutter project:
+### Ana Sayfa 2
+![Ana Sayfa 2](assets/screenshots/home_2.png)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Detay Sayfası
+![Detay](assets/screenshots/detail.png)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Sepet
+![Sepet](assets/screenshots/basket.png)
+
+📝 Not
+Bu proje eğitim amaçlı geliştirilmiştir ve temel Flutter kavramlarını göstermek için hazırlanmıştır.
