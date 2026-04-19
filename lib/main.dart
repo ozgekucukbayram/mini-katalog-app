@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
 
       theme: ThemeData(
         primarySwatch: Colors.indigo,
-        scaffoldBackgroundColor: Colors.grey[100],
+        scaffoldBackgroundColor: Color(0xFFF5EDE3), // sütlü kahve
       ),
 
       home: HomePage(),
@@ -38,28 +38,28 @@ class _HomePageState extends State<HomePage> {
   final List<Map<String, dynamic>> products = [
     {
       "name": "Kulaklık",
-      "image": "https://picsum.photos/200",
+      "image": "assets/images/airpods.jpg",
       "description": "Kablosuz kulaklık",
        "price": 1000,
       "features": {"Batarya": "20 Saat", "Bağlantı": "Bluetooth"}
     },
     {
       "name": "Telefon",
-      "image": "https://picsum.photos/201",
+      "image": "assets/images/phone.jpg",
       "description": "Akıllı telefon",
        "price": 7000,
       "features": {"RAM": "8 GB", "Depolama": "128 GB"}
     },
     {
       "name": "Laptop",
-      "image": "https://picsum.photos/202",
+      "image": "assets/images/laptop.jpg",
       "description": "Güçlü laptop",
        "price": 9000,
       "features": {"RAM": "16 GB", "İşlemci": "i7"}
     },
     {
       "name": "Saat",
-      "image": "https://picsum.photos/203",
+      "image": "assets/images/watch.jpg",
        "price": 4000,
       "description": "Akıllı saat",
       "features": {"Batarya": "2 Gün", "Ekran": "AMOLED"}
@@ -74,7 +74,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text("Mini Katalog"),
         centerTitle: true,
-        backgroundColor: Colors.indigo,
+        backgroundColor: Color(0xFF6D4C41), // koyu kahve
 
         actions: [
           IconButton(
@@ -130,7 +130,7 @@ child: Text(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
-                childAspectRatio: 1.2, 
+                childAspectRatio: 1.0, 
               ),
 
               itemBuilder: (context, index) {
@@ -159,6 +159,7 @@ onTap: () async {
 
                   // 🔥 Kart
                   child: Card(
+                    margin: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(15),
                     ),
@@ -168,16 +169,18 @@ onTap: () async {
                       children: [
 
                         // 🔥 Görsel
-                        Expanded(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
-                            child: Image.network(
-                              product["image"],
-                              fit: BoxFit.cover,
-                              width: double.infinity,
-                            ),
-                          ),
-                        ),
+Expanded(
+  child: ClipRRect(
+    borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+    child: Padding(
+      padding: EdgeInsets.all(10), // 🔥 tek boşluk burada
+      child: Image.asset(
+        products[index]["image"],
+        fit: BoxFit.cover,
+      ),
+    ),
+  ),
+),
 
                         // 🔥 Ürün adı
                         Padding(
@@ -222,7 +225,7 @@ class DetailPage extends StatelessWidget {
 
       appBar: AppBar(
         title: Text(name),
-        backgroundColor: Colors.indigo,
+       backgroundColor: Color(0xFF6D4C41), // koyu kahve
       ),
 
       body: Center(
@@ -230,23 +233,23 @@ class DetailPage extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: 500),
 
           child: SingleChildScrollView(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(10),
 
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
 
                 // 🔥 Görsel
-                AspectRatio(
-                  aspectRatio: 2,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      image,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
+AspectRatio(
+  aspectRatio: 1,
+  child: ClipRRect(
+    borderRadius: BorderRadius.circular(16),
+    child: Image.asset(
+      image,
+      fit: BoxFit.contain,
+    ),
+  ),
+),
 
                 SizedBox(height: 16),
 
@@ -277,12 +280,14 @@ class DetailPage extends StatelessWidget {
                     )),
 SizedBox(height: 10),
 
-Text(
-  "₺ $price",
-  style: TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.bold,
-    color: Colors.indigo,
+Center(
+  child: Text(
+    "₺ $price",
+    style: TextStyle(
+      fontSize: 22,
+      fontWeight: FontWeight.bold,
+      color: Colors.indigo,
+    ),
   ),
 ),
                 SizedBox(height: 25),
@@ -354,14 +359,15 @@ class _CartPageState extends State<CartPage> {
                     itemCount: cart.length,
                     itemBuilder: (context, index) {
                       return Card(
+  color: Colors.white,
                         margin: EdgeInsets.all(10),
                         child: ListTile(
-                          leading: Image.network(
-                            cart[index]["image"],
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.cover,
-                          ),
+leading: Image.asset(
+  cart[index]["image"],
+  width: 50,
+  height: 50,
+  fit: BoxFit.contain,
+),
 
 title: Text(cart[index]["name"]),
 
@@ -427,27 +433,41 @@ subtitle: Row(
                   ),
                 ),
 
-// 🔥 Toplam fiyat
 Padding(
   padding: EdgeInsets.all(16),
-  child: Text(
-    "Toplam: ₺ ${cart.fold(0, (sum, item) => sum + (item["price"] as int) * (item["quantity"] as int))}",
-    style: TextStyle(
-      fontSize: 18,
-      fontWeight: FontWeight.bold,
-    ),
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+
+      // 🔥 TOPLAM
+      Text(
+        "Toplam: ₺ ${cart.fold(0, (sum, item) => sum + (item["price"] as int) * (item["quantity"] as int))}",
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+
+      SizedBox(height: 8),
+
+      // 🔥 BUTON
+      SizedBox(
+        width: double.infinity, // 🔥 full genişlik
+        child: ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.red,
+            padding: EdgeInsets.symmetric(vertical: 12),
+          ),
+          onPressed: () {
+            setState(() {
+              cart.clear();
+            });
+          },
+          child: Text("Sepeti Temizle"),
+        ),
+      ),
+    ],
   ),
-),
-ElevatedButton(
-  style: ElevatedButton.styleFrom(
-    backgroundColor: Colors.red,
-  ),
-  onPressed: () {
-    setState(() {
-      cart.clear();
-    });
-  },
-  child: Text("Sepeti Temizle"),
 ),
 
               ],
